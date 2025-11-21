@@ -98,12 +98,16 @@ using namespace std;
 
 // ფუნქცია, რომელიც კენტ ან ლუწ რიცხვს სწორი მხრიდან ამატებს.
     void Staque::insert(int data) {
-        bool dataIsEven = data % 2 == 0;
 
         if (this->exists(this->head,data)) {
             cout << "Member already exists\n";
             return;
         }
+
+        bool dataIsEven = data % 2 == 0;
+
+
+
         Node* newNode = new Node();
         newNode->data = data;
         newNode->next = nullptr;
@@ -165,7 +169,7 @@ using namespace std;
         int total = oddCounter + evenCounter;
 
         if (count_total > total) {
-            cout << "List does not have enough odd numbers\n";
+            cout << "List does not have enough Elements\n";
             this->clear();
             return;
         }
@@ -227,9 +231,10 @@ using namespace std;
 
         delete temp;
         oddCounter--;
-        auto findFalse = find(oddOrEven.begin(), oddOrEven.end(), false);
-        if (findFalse != oddOrEven.end()) {
-            oddOrEven.erase(findFalse);
+        auto findFalse = find(oddOrEven.rbegin(), oddOrEven.rend(), false);
+
+        if (findFalse != oddOrEven.rend()) {
+            oddOrEven.erase(prev(findFalse.base()));
         }
     }
 
@@ -253,9 +258,9 @@ using namespace std;
 
             delete temp;
             evenCounter--;
-        auto findTrue = find(oddOrEven.begin(), oddOrEven.end(), true);
-        if (findTrue != oddOrEven.end()) {
-            oddOrEven.erase(findTrue);
+        auto findTrue = find(oddOrEven.rbegin(), oddOrEven.rend(), true);
+        if (findTrue != oddOrEven.rend()) {
+            oddOrEven.erase(prev(findTrue.base()));
         }
     }
 
